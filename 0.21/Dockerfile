@@ -1,6 +1,6 @@
 FROM debian:trixie-slim
 
-ENV KOJA_VERSION=0.21.0
+ENV KOJA_VERSION=0.21.1
 
 LABEL org.opencontainers.image.authors="Henry Popp <hello@hpopp.dev>" \
       org.opencontainers.image.base.name="docker.io/library/debian:trixie-slim" \
@@ -30,8 +30,8 @@ RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends curl; \
     case "$TARGETARCH" in \
-        amd64) target="linux-x86_64"; sha256="693b2c1af838c8fce5a89cfebc2221447983c89a9fb488553b01f8a601fe13b4" ;; \
-        arm64) target="linux-arm64"; sha256="db3af2c0d1350b5bbf3cb7b321921be175f819c440d7e1052ea9c58dadb0b665" ;; \
+        amd64) target="linux-x86_64"; sha256="da1032b72fa34adc8b0e9e85ceb96214ed498c184d2e8cca186392c9b3753022" ;; \
+        arm64) target="linux-arm64"; sha256="a8205d8fb7d3b0e63668d3a0e2eb7ef3c22c06fbee026afe78e118d42ab9d0c8" ;; \
         *) echo "unsupported architecture: $TARGETARCH" >&2; exit 1 ;; \
     esac; \
     name="koja-v${KOJA_VERSION}-${target}"; \
