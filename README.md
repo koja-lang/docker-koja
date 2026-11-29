@@ -14,7 +14,7 @@ For GitHub Actions CI without a container pull, [setup-koja](https://github.com/
 
 | Tag                        | Dockerfile   | Base                 |
 | -------------------------- | ------------ | -------------------- |
-| `0.21.1`, `0.21`, `latest` | [0.21](0.21) | `debian:trixie-slim` |
+| `0.21.2`, `0.21`, `latest` | [0.21](0.21) | `debian:trixie-slim` |
 | `0.20.1`, `0.20`           | [0.20](0.20) | `debian:trixie-slim` |
 | `0.19.1`, `0.19`           | [0.19](0.19) | `debian:trixie-slim` |
 | `0.18.4`, `0.18`           | [0.18](0.18) | `debian:trixie-slim` |
