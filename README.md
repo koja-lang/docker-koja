@@ -14,11 +14,11 @@ For GitHub Actions CI without a container pull, [setup-koja](https://github.com/
 
 | Tag                        | Dockerfile   | Base                 |
 | -------------------------- | ------------ | -------------------- |
-| `0.21.4`, `0.21`, `latest` | [0.21](0.21) | `debian:trixie-slim` |
+| `0.22.0`, `0.22`, `latest` | [0.22](0.22) | `debian:trixie-slim` |
+| `0.21.4`, `0.21`           | [0.21](0.21) | `debian:trixie-slim` |
 | `0.20.1`, `0.20`           | [0.20](0.20) | `debian:trixie-slim` |
 | `0.19.1`, `0.19`           | [0.19](0.19) | `debian:trixie-slim` |
 | `0.18.4`, `0.18`           | [0.18](0.18) | `debian:trixie-slim` |
-| `0.17.3`, `0.17`           | [0.17](0.17) | `debian:trixie-slim` |
 
 This repository maintains the five newest minor versions of Koja, and the table lists them. Earlier tags (for example `0.16`) stay pullable from both registries but are not rebuilt. Only the newest patch of each maintained minor receives base-image updates.
 
@@ -50,7 +50,7 @@ koja test
 Koja compiles to a native binary that needs only glibc and libstdc++ at run time. Both are present in `debian:trixie-slim`. Use the toolchain image as a build stage and copy the binary into a plain base image:
 
 ```dockerfile
-FROM kojalang/koja:0.21 AS build
+FROM kojalang/koja:0.22 AS build
 WORKDIR /app
 COPY . .
 RUN koja deps get && koja build --release
@@ -69,7 +69,7 @@ FROM your-base:tag
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates gcc git libc6-dev libstdc++-14-dev \
     && rm -rf /var/lib/apt/lists/*
-COPY --from=kojalang/koja:0.21.4 /usr/local/bin/koja /usr/local/bin/
+COPY --from=kojalang/koja:0.22.0 /usr/local/bin/koja /usr/local/bin/
 ```
 
 The packages cover what `koja` invokes: `gcc`, `libc6-dev`, and `libstdc++-14-dev` for the link step, `git` for `koja deps get`, and `ca-certificates` for fetching dependencies over HTTPS. The image ships no C++ compiler because `koja` never invokes one. If you compile C++ sources for FFI, add `g++` to the list.
